@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snake & Ladder Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🐍 Snake & Ladder 🪜</h1>
+
+        <div class="game-layout">
+            <!-- Board -->
+            <div class="board-section">
+                <canvas id="gameCanvas" width="500" height="500"></canvas>
+            </div>
+
+            <!-- Controls -->
+            <div class="controls-section">
+                <div class="players-info">
+                    <div class="player-card" id="p1card">
+                        <div class="player-token p1-token">🔴</div>
+                        <div>
+                            <div class="player-name">Player 1</div>
+                            <div class="player-pos">Position: <span id="p1pos">0</span></div>
+                        </div>
+                    </div>
+                    <div class="player-card" id="p2card">
+                        <div class="player-token p2-token">🔵</div>
+                        <div>
+                            <div class="player-name">Player 2</div>
+                            <div class="player-pos">Position: <span id="p2pos">0</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dice-section">
+                    <div id="diceDisplay" class="dice">🎲</div>
+                    <div id="diceValue" class="dice-value">-</div>
+                </div>
+
+                <button id="rollBtn" class="roll-btn">🎲 Roll Dice</button>
+                <button id="restartBtn" class="restart-btn">🔄 Restart</button>
+
+                <div id="log" class="log">
+                    <div class="log-title">Game Log</div>
+                    <div id="logMessages"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="winModal" class="modal hidden">
+            <div class="modal-content">
+                <div class="win-emoji">🏆</div>
+                <h2 id="winMessage">Player 1 Wins!</h2>
+                <p>Congratulations!</p>
+                <button onclick="restartGame()" class="roll-btn">Play Again</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
